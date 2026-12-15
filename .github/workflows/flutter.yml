@@ -16,6 +16,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # 3.50 で package:flutter/material.dart が非推奨になり、flutter analyze が
+          # info で失敗するため、最後に通っていた版に固定する。移行後に外す。
+          flutter-version: '3.47.9'
           cache: true
       - run: flutter pub get
       - name: Provide placeholder env for the asset bundle
